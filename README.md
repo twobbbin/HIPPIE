@@ -119,8 +119,6 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 ![시스템 아키텍처](./readme_assets/software-architecture.webp.png)
 
-> 기존 프로젝트 설계 자료입니다. 일부 기술 스택 및 데이터베이스 표기는 현재 공개 구현 코드와 차이가 있을 수 있습니다.
-
 ### Sequence Diagram
 
 ![MRI 분석 시퀀스 다이어그램](./readme_assets/sequence-diagram.webp.png)
