@@ -43,9 +43,13 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 환자별 검사 이력을 조회하고 NIfTI 또는 DICOM ZIP 파일을 업로드합니다.
 
-| MRI 업로드 전 | MRI 업로드 후 |
-| :---: | :---: |
-| ![MRI 업로드 전](./readme_assets/patient-management.webp.png) | ![MRI 업로드 후](./readme_assets/patient-management_up.webp.png) |
+**MRI 업로드 전**
+
+<img src="./readme_assets/patient-management.webp.png" width="100%"/>
+
+**MRI 업로드 후**
+
+<img src="./readme_assets/patient-management_up.webp.png" width="100%"/>
 
 ### 02. AI 분석 및 2D MRI Viewer
 
