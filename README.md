@@ -131,10 +131,60 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 핵심 테이블 관계입니다.
 
+## ERD
+
 ```mermaid
 erDiagram
-    patients ||--o{ mri_exams : has
-    mri_exams o|--o{ mri_results : contains
+    patients ||--o{ mri_exams : "has (FK, ON DELETE CASCADE)"
+    mri_exams |o--o{ mri_results : "produces (FK, ON DELETE SET NULL)"
+    patients ||..o{ mri_results : "patient_id (논리적 참조, FK 없음)"
+
+    patients {
+        int id PK "AUTO_INCREMENT"
+        varchar patient_id UK "환자 ID"
+        varchar name "환자 이름"
+        enum sex "M / F"
+        int birth_year
+        tinyint birth_month
+        tinyint birth_day
+        int height_cm
+        int weight_kg
+        float icv "두개내 용적"
+        int apoe4 "APOE4 대립유전자 수"
+        timestamp created_at
+    }
+
+    mri_exams {
+        int id PK "AUTO_INCREMENT"
+        varchar patient_id FK "patients.patient_id"
+        datetime exam_datetime "검사 일시"
+        timestamp created_at
+    }
+
+    mri_results {
+        int id PK "AUTO_INCREMENT"
+        varchar patient_id "환자 ID (INDEX)"
+        int exam_id FK "mri_exams.id, NULL 허용"
+        varchar label "CN or AD"
+        float prob_cn "CN 확률"
+        float prob_ad "AD 확률"
+        int left_hipp_vol "좌측 해마 부피"
+        int right_hipp_vol "우측 해마 부피"
+        int total_hipp_vol "전체 해마 부피"
+        float icv
+        int age
+        varchar sex
+        int apoe4
+        varchar filename "업로드 파일명"
+        bigint mask_size_bytes "마스크 메타데이터"
+        varchar mask_md5
+        varchar mask_sha256
+        int mask_voxel_count
+        varchar mask_dims
+        varchar pred_filepath
+        tinyint pred_resampled "default 0"
+        timestamp created_at
+    }
 ```
 
 | Table | Description |
