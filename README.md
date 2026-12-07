@@ -45,23 +45,34 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 **MRI 업로드 전**
 
-<img src="./readme_assets/patient-management.webp.png" width="100%"/>
+<img src="./readme_assets/patient-management.webp.png" alt="MRI 업로드 전" width="100%"/>
 
 **MRI 업로드 후**
 
-<img src="./readme_assets/patient-management_up.webp.png" width="100%"/>
+<img src="./readme_assets/patient-management_up.webp.png" alt="MRI 업로드 후" width="100%"/>
 
-### 02. AI 분석 및 2D MRI Viewer
+| 화면 영역 | 주요 기능 |
+| :--- | :--- |
+| 좌측 | 환자 목록 및 환자 선택 |
+| 중앙 | 2D·3D MRI 시각화 |
+| 우측 | 환자 정보, CN/AD 분류 결과, 해마 부피 및 ICV 보정 지표, 상세 소견, 검사 이력 |
+| 하단 | 업로드 및 분석 작업 로그 |
 
-해마 부피, ICV 보정 지표 및 CN/AD 분류 결과를 제공하며, 2D MRI 단면에서 좌·우 해마 분할 마스크를 확인할 수 있습니다.
+### 02. 2D MRI Viewer
 
-<img src="./readme_assets/mri-analysis.webp.gif" width="100%"/>
+축상면(Axial), 시상면(Sagittal), 관상면(Coronal)의 MRI 영상을 제공하며, 단면 이동 및 좌·우 해마 분할 마스크를 확인할 수 있습니다.
+
+<p align="center">
+  <img src="./readme_assets/mri-analysis.webp.gif" alt="2D MRI 뷰어 시연" width="480"/>
+</p>
 
 ### 03. 3D Hippocampus Visualization
 
-좌·우 해마를 3D로 시각화하여 회전, 확대 및 축소를 통해 형태를 확인할 수 있습니다.
+좌·우 해마를 3D로 시각화하여 회전, 확대 및 축소를 통해 형태를 확인할 수 있습니다. 좌측 해마는 녹색, 우측 해마는 빨간색으로 구분합니다.
 
-<img src="./readme_assets/hippocampus-3d.webp.gif" width="100%"/>
+<p align="center">
+  <img src="./readme_assets/hippocampus-3d.webp.gif" alt="3D 해마 시각화 시연" width="480"/>
+</p>
 
 ### 04. 검사 결과 관리
 
