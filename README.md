@@ -76,7 +76,7 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 ### 04. 검사 결과 관리
 
-<img src="./readme_assets/patient-result.webp.png" alt="MRI 업로드 후" width="100%"/>
+<img src="./readme_assets/patient-result.webp.png" alt="MRI 업로드 후" width=500/>
 환자별 검사 이력, 분석 결과 및 상세 소견을 저장하고 조회할 수 있습니다.
 
 ## 🛠️ Tech Stack
