@@ -28,14 +28,14 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 ## 👩‍💻 My Contribution
 
-초기에는 품질 검증을 담당했으며, 이후 백엔드 API와 데이터베이스, MRI 뷰어 연동까지 개발 범위를 확대했습니다. 최종적으로 PL을 맡아 팀의 개발 방향과 일정을 조율했습니다.
-
-| 담당 영역 | 주요 기여 |
-| :--- | :--- |
-| Backend | FastAPI 기반 REST API 구현 및 AI 분석 파이프라인 연동 |
-| Database | MySQL 기반 환자·검사별 결과 저장 및 조회, 상세 소견 연동 |
-| System Integration | MRI 분석 결과와 웹 뷰어 연동, 환자별 화면 상태 관리 |
-| PL & QA | 기능 범위 및 일정 조율, 업무 분담, 통합 테스트와 오류 수정 |
+| Category | Contribution | Source Code |
+| :--- | :--- | :--- |
+| Project Leading | 개발 일정 관리, 기능 명세 정리 및 시스템 통합 | - |
+| Backend | FastAPI 기반 REST API 구현 및 요청·응답 처리 | [main.py](./backend/main.py), [schemas.py](./backend/schemas.py) |
+| Pipeline Integration | MRI 분석 파이프라인 및 외부 모델 실행 연동 | [mri_pipeline.py](./backend/mri_pipeline.py), [file_utils.py](./backend/file_utils.py) |
+| Database | 환자별 검사 결과 및 상세 소견 저장·조회 | [db_utils.py](./backend/db_utils.py), [memora_db.sql](./memora_db.sql) |
+| Visualization | 2D MRI 및 3D 해마 시각화 연동 | [viewer2d.js](./js/viewer2d.js), [viewer3d.js](./js/viewer3d.js) |
+| System Integration | API 응답 데이터와 웹 인터페이스 간 연동 | [main.js](./js/main.js) |
 
 ## 🎬 Demo & Features
 
@@ -86,28 +86,27 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 ### My Tech Stack
 
-**Backend**
+| Category | Technologies | Usage |
+| :--- | :--- | :--- |
+| Backend | Python, FastAPI, Pydantic | REST API 및 요청·응답 데이터 처리 |
+| Database | MySQL, PyMySQL | 환자·검사별 분석 결과 저장 및 조회 |
+| Frontend | HTML, CSS, JavaScript | 웹 인터페이스 및 API 연동 |
+| Visualization | Canvas API, Plotly, pako | 2D MRI 및 3D 해마 시각화 연동 |
+| Infrastructure | Docker, Linux, WSL | 외부 의료영상 분석 모델 실행 연동 |
+| Communication | REST API, JSON, Base64 | 분석 결과 및 영상 데이터 전달 |
+| Collaboration | Git, GitHub | 소스코드 및 협업 관리 |
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+### Project AI & Medical Imaging Stack
 
-**Database**
-
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-
-**Frontend & Visualization**
-
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![Canvas](https://img.shields.io/badge/HTML%20Canvas-475569?style=flat-square)
-![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white)
-
-**Environment & Collaboration**
-
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+| Category | Technologies |
+| :--- | :--- |
+| Image Conversion | dcm2niix |
+| Medical Image Processing | SimpleITK, ANTsPy, NiBabel, Nilearn |
+| Segmentation | HippMapp3r |
+| Feature Extraction | NumPy, SciPy, Pandas |
+| Classification | XGBoost, scikit-learn |
+| 3D Mesh Generation | scikit-image, Marching Cubes |
+| Dataset | ADNI |
 
 ### Project AI & Medical Imaging Stack
 
@@ -132,34 +131,7 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 환자 정보, MRI 검사 기록 및 AI 분석 결과의 핵심 테이블 관계입니다.
 
-```mermaid
-erDiagram
-    direction LR
-
-    patients ||--o{ mri_exams : has
-    mri_exams |o--o{ mri_results : produces
-    patients ||..o{ mri_results : references
-
-    patients {
-        int id PK
-        varchar patient_id UK
-        varchar name
-    }
-
-    mri_exams {
-        int id PK
-        varchar patient_id FK
-        datetime exam_datetime
-    }
-
-    mri_results {
-        int id PK
-        int exam_id FK
-        varchar patient_id
-        varchar label
-        int total_hipp_vol
-    }
-```
+![ERD](./readme_assets/erd.svg)
 
 | Table | Description |
 | :--- | :--- |
@@ -173,16 +145,38 @@ erDiagram
 
 ## 🔌 API Specification
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| GET | `/api/patients` | 환자 목록 조회 |
-| POST | `/api/process_mri` | MRI 업로드 및 분석 |
-| GET | `/api/exams/{exam_id}` | 검사 상세 결과 조회 |
-| GET | `/api/patients/{patient_id}/history` | 환자별 검사 이력 조회 |
-| POST | `/api/get_plotly_3d` | 3D 시각화 데이터 생성 |
-| POST | `/api/exams/{exam_id}/opinion` | 검사 상세 소견 저장 |
+Source: [backend/main.py](./backend/main.py) |
+[schemas.py](./backend/schemas.py)
 
-API 구현 코드: [backend/main.py](./backend/main.py)
+| Method | Endpoint | Request | Response | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| GET | `/api/patients` | - | 환자 정보 목록 | 200 |
+| POST | `/api/process_mri` | MRI File, Patient ID, 검사 정보 | 분류 결과, 해마 정량 지표, 분할 마스크, 검사 ID | 200 |
+| GET | `/api/exams/{exam_id}` | Exam ID | 검사 상세 정보, MRI URL, 분석 결과 및 소견 | 200, 404 |
+| GET | `/api/patients/{patient_id}/history` | Patient ID | 환자별 검사 이력 | 200, 500 |
+| POST | `/api/get_plotly_3d` | Base64 Mask | Plotly 3D Figure JSON | 200, 400, 500 |
+| POST | `/api/exams/{exam_id}/opinion` | Exam ID, Detailed Opinion | 소견 저장 결과 | 200, 500 |
+
+### MRI Processing Pipeline
+
+MRI 분석 API는 파일 업로드부터 외부 모델 실행,
+분석 결과 저장 및 시각화 데이터 반환까지
+하나의 요청 흐름으로 처리합니다.
+
+1. MRI 파일 저장 및 DICOM → NIfTI 변환
+2. ICV 계산 및 해마 세그멘테이션 실행
+3. 해마 부피 및 정량적 특징 추출
+4. XGBoost 기반 CN/AD 분류
+5. 환자 및 검사 단위 분석 결과 저장
+6. 분석 결과 및 Base64 분할 마스크 반환
+
+### Processing Strategy
+
+- MRI 분석 및 3D Mesh 생성 API는 `async def`로 선언되어 있습니다.
+- 외부 모델 실행 및 영상 처리 함수는 동기 방식으로 호출되며,
+  분석 완료 후 결과를 반환합니다.
+- 환자 정보, 검사 이력 및 소견 관리 API는
+  FastAPI의 동기 핸들러를 통해 처리합니다.
 
 ## 📁 Project Structure
 
