@@ -1,5 +1,5 @@
 <div align="center">
-  <https://capsule-render.vercel.app/api?type=waving&color=16324F&height=200&section=header&text=HIPPIE&fontSize=55&fontColor=FFFFFF&fontAlignY=38&desc=MRI-based%20Alzheimer%20Disease%20Decision%20Support%20System&descSize=17&descAlignY=68" width="100%" alt="HIPPIE"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=16324F&height=200&section=header&text=HIPPIE&fontSize=65&fontColor=ffffff" width="100%" alt="HIPPIE"/>
 </div>
 
 <div align="center">
