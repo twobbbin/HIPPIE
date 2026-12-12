@@ -13,7 +13,6 @@ from .file_utils import save_file_permanent
 from .mri_pipeline import parse_exam_datetime, process_mri_file, make_summary
 from .db_utils import fetch_patients, fetch_exam_by_id, fetch_patient_history, update_detailed_opinion
 from .plot3d_utils import generate_plotly_from_mask_b64
-from .db_utils import update_detailed_opinion
 
 app = FastAPI()
 
@@ -83,10 +82,10 @@ def get_exam_detail(exam_id: int):
     }
 
     if row["icv"] and row["icv"] > 0:
-        scale = 1000.0 / row["icv"]
-        feats["left_hipp_vol_icv_norm"] = round(row["left_hipp_vol"] * scale, 3)
-        feats["right_hipp_vol_icv_norm"] = round(row["right_hipp_vol"] * scale, 3)
-        feats["total_hipp_vol_icv_norm"] = round(row["total_hipp_vol"] * scale, 3)
+        scale = 1.0 / row["icv"]
+        feats["left_hipp_vol_icv_norm"] = round(row["left_hipp_vol"] * scale, 6)
+        feats["right_hipp_vol_icv_norm"] = round(row["right_hipp_vol"] * scale, 6)
+        feats["total_hipp_vol_icv_norm"] = round(row["total_hipp_vol"] * scale, 6)
         feats["total_hipp_vol_zscore"] = row.get("total_hipp_vol_zscore")
         feats["left_hipp_vol_zscore"] = row.get("left_hipp_vol_zscore")
         feats["right_hipp_vol_zscore"] = row.get("right_hipp_vol_zscore")
