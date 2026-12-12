@@ -97,9 +97,14 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 축상면(Axial), 시상면(Sagittal), 관상면(Coronal)의 MRI 영상을 제공하며, 단면 이동 및 좌·우 해마 분할 마스크를 확인할 수 있습니다.
 
+<details>
+<summary><b>🎬 시연 영상 보기 (Click to expand)</b></summary>
+
 <p align="center">
   <img src="./readme_assets/mri-analysis.webp.gif" alt="2D MRI 뷰어 시연" width="480"/>
 </p>
+
+</details>
 
 ---
 
@@ -107,9 +112,14 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 좌·우 해마를 3D로 시각화하여 회전, 확대 및 축소를 통해 형태를 확인할 수 있습니다. 좌측 해마는 녹색, 우측 해마는 빨간색으로 구분합니다.
 
+<details>
+<summary><b>🎬 시연 영상 보기 (Click to expand)</b></summary>
+
 <p align="center">
   <img src="./readme_assets/hippocampus-3d.webp.gif" alt="3D 해마 시각화 시연" width="480"/>
 </p>
+
+</details>
 
 ---
 
