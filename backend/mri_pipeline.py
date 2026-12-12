@@ -55,8 +55,8 @@ def run_hippmapp3r(nii: Path) -> Path:
     out_dir.mkdir(exist_ok=True)
     pred_path = out_dir / "pred.nii.gz"
 
-    input_path = f"/data/{nii.name}"
-    output_path = f"/data/{pred_path.name}"
+    input_path = "/data/" + nii.resolve().relative_to(UPLOAD_DIR.resolve()).as_posix()
+    output_path = "/data/" + pred_path.resolve().relative_to(UPLOAD_DIR.resolve()).as_posix()
 
     cmd = [
         "docker", "exec", "hippmapp3r",
@@ -336,9 +336,9 @@ def process_mri_file(
 
     # 8) DB 저장: uploads 기준 상대 경로로 저장
     try:
-        rel_path = uploaded_path.relative_to(UPLOAD_DIR)
+        rel_path = nii.relative_to(UPLOAD_DIR)
     except ValueError:
-        rel_path = uploaded_path.name
+        rel_path = nii.name
 
     save_result(
         patient_id,
