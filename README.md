@@ -26,13 +26,15 @@ MRI-Based Alzheimer's Disease Diagnostic Support System
 
 MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회까지 하나의 웹 환경으로 통합했습니다.
 
+<img src="./readme_assets/patient-management_up.webp.png" alt="Overview" width="90%"/>
+
 | 항목 | 내용 |
 | :--- | :--- |
 | 프로젝트명 | HIPPIE — Memora System |
 | 개발 기간 | 2025.08.26 ~ 2025.12.09 (약 3개월) |
 | 개발 인원 | 6인 |
 | 프로젝트 유형 | 전공 팀 프로젝트 |
-| 담당 역할 | QA, PL, Backend & System Integration |
+| 담당 역할 | PL, Backend & System Integration |
 
 <br>
 
