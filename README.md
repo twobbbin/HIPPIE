@@ -10,7 +10,7 @@ MRI-Based Alzheimer's Disease Diagnostic Support System
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-16324F?style=flat-square)
 
-[Features](#-key-features) · [Architecture](#-system-architecture) · [ERD](#-erd) · [API](#-api-specification) · [Results](#-model--results) · [Contribution](#-team--contribution)
+[Features](#-key-features) · [Architecture](#-system-architecture) · [Pipeline](#-mri-processing-pipeline) · [ERD](#-erd) · [API](#-api-specification) · [Results](#-model--results) · [Contribution](#-team--contribution) · [Quick Start](#-quick-start)
 
 </div>
 
@@ -105,18 +105,128 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 ## 🏗️ System Architecture
 
-![시스템 아키텍처](./readme_assets/software-architecture.webp.png)
+```mermaid
+flowchart LR
+    UI["Web UI<br/>HTML · CSS · JavaScript"]
+    API["FastAPI<br/>REST API · Pydantic"]
+    PIPE["MRI Pipeline<br/>dcm2niix · NiBabel · Nilearn"]
+    SEG["Docker: HippMapp3r<br/>Segmentation"]
+    XGB["XGBoost<br/>CN / AD"]
+    DB[("MySQL<br/>patients · mri_exams · mri_results")]
+    UI <-->|JSON / Base64| API
+    API --> PIPE
+    PIPE <-->|docker exec / shared uploads| SEG
+    PIPE --> XGB
+    API <-->|PyMySQL| DB
+    PIPE --> DB
+```
 
-## ⏱️ Sequence Diagram
+| Component | Responsibility |
+| :--- | :--- |
+| Web UI | 환자 선택, MRI 업로드, 결과 및 검사 이력 표시 |
+| FastAPI | REST API, 분석 파이프라인 호출 및 응답 처리 |
+| MRI Pipeline | 영상 변환, ICV 추정, 해마 분할 및 정량 피처 추출 |
+| HippMapp3r | Docker 컨테이너에서 외부 해마 분할 모델 실행 |
+| XGBoost | 정량 및 임상 피처 기반 CN/AD 분류 |
+| MySQL | 환자 정보, 검사 기록, 분석 결과 및 소견 저장 |
+| Visualization | Canvas API 기반 2D MPR, Marching Cubes 및 Plotly 기반 3D 시각화 |
 
-![MRI 분석 시퀀스 다이어그램](./readme_assets/sequence-diagram.webp.png)
+## 🔄 MRI Processing Pipeline
 
+```mermaid
+flowchart LR
+    A["DICOM ZIP / NIfTI"] --> B["NIfTI 준비"]
+    B --> C["ICV 추정"]
+    C --> D["HippMapp3r 분할"]
+    D --> E["좌·우 해마 분리<br/>Largest CC"]
+    E --> F["10개 피처 추출"]
+    F --> G["XGBoost 분류"]
+    G --> H["검사·결과 저장<br/>마스크 리샘플링"]
+    H --> I["API 응답 / 뷰어"]
+```
+
+<details>
+<summary><b>분석 요청 시퀀스 보기</b></summary>
+
+```mermaid
+sequenceDiagram
+    participant UI as Web UI
+    participant API as FastAPI
+    participant P as MRI Pipeline
+    participant S as HippMapp3r
+    participant X as XGBoost
+    participant DB as MySQL
+    UI->>API: POST /api/process_mri
+    API->>P: 업로드 파일 및 검사 정보
+    P->>P: NIfTI 변환 필요 여부 확인 및 ICV 계산
+    P->>S: docker exec (공유 업로드 경로)
+    S-->>P: 분할 마스크
+    P->>P: 좌우 분리 및 피처 추출
+    P->>X: 10개 피처
+    X-->>P: CN/AD 예측 확률
+    P->>DB: 검사 기록 저장
+    P->>P: 마스크 리샘플링 및 Base64 변환
+    P->>DB: 분석 결과 저장
+    P-->>API: 결과 및 마스크
+    API-->>UI: JSON 응답
+    UI->>API: POST /api/get_plotly_3d
+    API-->>UI: Plotly Figure JSON
+```
+
+</details>
+
+## ⚙️ Core Implementation
+
+| 기술 | 구현 방식 | Source |
+| :--- | :--- | :--- |
+| DICOM Conversion | ZIP 압축 해제 및 dcm2niix 기반 NIfTI 변환 | [file_utils.py](./backend/file_utils.py) |
+| Segmentation | 공유 업로드 경로와 Docker CLI를 통한 HippMapp3r 실행 | [mri_pipeline.py](./backend/mri_pipeline.py) |
+| Quantitative Analysis | Largest Connected Component, 해마 부피, 비대칭 지수, ICV 보정 및 Z-score | [mri_pipeline.py](./backend/mri_pipeline.py) |
+| Classification | 10개 피처를 정해진 순서로 구성해 XGBoost 예측 | [Feature Order](./model/xgb_hippo_features.json) |
+| 2D Viewer | NIfTI 파싱, Canvas 기반 3면 단면 및 분할 마스크 표시 | [viewer2d.js](./js/viewer2d.js) |
+| 3D Viewer | Marching Cubes로 메시 생성 후 Plotly JSON 반환 | [plot3d_utils.py](./backend/plot3d_utils.py), [viewer3d.js](./js/viewer3d.js) |
+| Data Management | 검사 ID 기반 결과·소견 저장 및 환자별 이력 조회 | [db_utils.py](./backend/db_utils.py) |
 
 ## 🗄️ ERD
 
 환자 정보, MRI 검사 기록 및 AI 분석 결과의 핵심 테이블 관계입니다.
 
-![ERD](./readme_assets/erd.svg)
+```mermaid
+erDiagram
+    patients ||--o{ mri_exams : patient_id
+    mri_exams o|--o{ mri_results : exam_id
+    patients {
+        int id PK
+        varchar patient_id UK
+        varchar name
+        float icv
+        int apoe4
+    }
+    mri_exams {
+        int id PK
+        varchar patient_id FK
+        datetime exam_datetime
+    }
+    mri_results {
+        int id PK
+        varchar patient_id
+        int exam_id FK
+        varchar label
+        float prob_cn
+        float prob_ad
+        int total_hipp_vol
+        int left_hipp_vol
+        int right_hipp_vol
+        float total_hipp_vol_zscore
+        float left_hipp_vol_zscore
+        float right_hipp_vol_zscore
+        text detailed_opinion
+        varchar filename
+        varchar pred_filepath
+    }
+```
+
+> 핵심 컬럼 중심의 축약 ERD입니다. 전체 컬럼과 제약조건은 SQL 파일을 참고하세요.
 
 | Table | Description |
 | :--- | :--- |
@@ -142,19 +252,6 @@ Source: [backend/main.py](./backend/main.py) |
 | POST | `/api/get_plotly_3d` | Base64 Mask | Plotly 3D Figure JSON | 200, 400, 500 |
 | POST | `/api/exams/{exam_id}/opinion` | Exam ID, Detailed Opinion | 소견 저장 결과 | 200, 500 |
 
-### MRI Processing Pipeline
-
-MRI 분석 API는 파일 업로드부터 외부 모델 실행,
-분석 결과 저장 및 시각화 데이터 반환까지
-하나의 요청 흐름으로 처리합니다.
-
-1. MRI 파일 저장 및 DICOM → NIfTI 변환
-2. ICV 계산 및 해마 세그멘테이션 실행
-3. 해마 부피 및 정량적 특징 추출
-4. XGBoost 기반 CN/AD 분류
-5. 환자 및 검사 단위 분석 결과 저장
-6. 분석 결과 및 Base64 분할 마스크 반환
-
 ### Processing Strategy
 
 - MRI 분석 및 3D Mesh 생성 API는 `async def`로 선언되어 있습니다.
@@ -163,9 +260,49 @@ MRI 분석 API는 파일 업로드부터 외부 모델 실행,
 - 환자 정보, 검사 이력 및 소견 관리 API는
   FastAPI의 동기 핸들러를 통해 처리합니다.
 
+## 📊 Model & Results
+
+**Model Training Pipeline**
+
+`ADNI MRI` → `해마 분할 및 마스크 후처리` → `피처 추출` → `ADNIMERGE Baseline 매칭 및 ICV 정규화` → `XGBoost 학습 및 평가`
+
+| 항목 | 내용 |
+| :--- | :--- |
+| 분류 대상 | CN / AD |
+| 데이터 | ADNI Baseline 매칭 샘플 474개 (CN 296, AD 178) |
+| 입력 피처 | 10개 (해마 부피, 비대칭 지수, ICV 보정 지표, AGE, APOE4, 성별) |
+| 데이터 분할 | Stratified Train 379 / Test 95 (80:20, random_state=42) |
+| 모델 | XGBoost |
+| 하이퍼파라미터 탐색 | RandomizedSearchCV, 5-fold, 40 candidates, ROC-AUC |
+| Accuracy | 85.26% |
+| ROC-AUC | 0.9044 |
+
+### Classification Report (Threshold = 0.5)
+
+| Class | Precision | Recall | F1-score | Support |
+| :--- | ---: | ---: | ---: | ---: |
+| CN | 0.89 | 0.86 | 0.88 | 59 |
+| AD | 0.79 | 0.83 | 0.81 | 36 |
+| Macro Avg | 0.84 | 0.85 | 0.85 | 95 |
+| Weighted Avg | 0.85 | 0.85 | 0.85 | 95 |
+
+학습 코드 및 기록된 평가 결과: [XGBoost.ipynb](./code/XGBoost.ipynb)
+
+> 위 수치는 노트북에 저장된 기존 실험 결과이며 재실행하거나 독립 외부 데이터로 검증한 결과가 아닙니다. 결측치 중앙값 대체가 데이터 분할 전에 수행되어 평가에 데이터 누수 가능성이 있습니다. 실제 의료적 진단 성능을 의미하지 않습니다.
+
+최종 웹 서비스는 XGBoost와 외부 HippMapp3r를 사용합니다. [초기 OASIS-3 모델 실험](./model/Baseline_OASIS-3_Model/) 및 다른 3D 모델 코드는 최종 서비스 추론과 구분됩니다.
+
 ## 🧪 Test & Validation
 
-[tests/](./tests/)에 단위 테스트, 통합 테스트, 요구사항 검증 및 모델 평가 노트북을 보관하고 있습니다. 현재 공개용 환경에서 재실행한 결과는 아직 확인되지 않았습니다.
+[tests/](./tests/)에 개발 당시의 단위 테스트, 요구사항 검증 및 통합 테스트 설계 노트북을 보관합니다.
+
+| 검증 자료 | 범위 |
+| :--- | :--- |
+| 단위 테스트 및 요구사항 검증 노트북 | 피처 구성, 데이터 분할, 모델 평가 및 비교 실험 |
+| 통합 테스트 노트북 | FastAPI 요청·응답 및 분류 처리 시나리오의 더미 데이터 기반 예제 |
+| 최종 모델 평가 | 실제 학습 데이터 기반 XGBoost 노트북의 저장된 평가 결과 |
+
+일부 노트북에는 Mock Data 실험이 포함되어 있으므로 이를 최종 모델 성능 또는 실제 서비스 통합 테스트 통과 결과로 사용하지 않습니다. 공개용 실행 환경 변경 이후 전체 MRI 처리 및 DB·뷰어 통합 테스트는 아직 재실행하지 않았습니다.
 
 ## 🤝 Team & Contribution
 
@@ -188,6 +325,7 @@ HIPPIE/
 ├── js/               # 웹 서비스 및 MRI 뷰어
 ├── Preprocessing/    # MRI 전처리
 ├── ICV/              # ICV 관련 처리
+├── code/             # 피처 추출 및 XGBoost 학습 노트북
 ├── model/            # AI 분류 모델
 ├── tests/            # 테스트
 ├── assets/           # 서비스 리소스
@@ -197,26 +335,6 @@ HIPPIE/
 ├── memora_db.sql
 └── docker-compose.yml
 ```
-
-## 📊 Model & Results
-
-**Model Training Pipeline**
-
-`ADNI MRI` → `해마 분할 및 마스크 후처리` → `피처 추출` → `ADNIMERGE 매칭 및 ICV 정규화` → `XGBoost 학습 및 평가`
-
-| 항목 | 내용 |
-| :--- | :--- |
-| 분류 대상 | CN / AD |
-| 데이터 | ADNI Baseline, 474명 |
-| 입력 피처 | 10개 (해마 부피, 비대칭 지수, ICV 보정 지표, AGE, APOE4, 성별) |
-| 데이터 분할 | Train 80% / Test 20% |
-| 모델 | XGBoost |
-| Accuracy | 약 85% |
-| AUC | 약 0.90 |
-
-성능은 기존 프로젝트 문서에 보고된 값이며, 이번 정리에서 재현 검증하지 않았습니다. 임상 진단 성능을 의미하지 않습니다.
-
-최종 웹 서비스는 XGBoost와 외부 HippMapp3r를 사용합니다. `model/Baseline_OASIS-3_Model/` 등의 초기 3D 모델 실험 코드는 최종 서비스 추론과 구분됩니다.
 
 ## 🚀 Quick Start
 
