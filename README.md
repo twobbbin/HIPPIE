@@ -106,7 +106,7 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 ## 🏗️ System Architecture
 
 <p align="center">
-  <img src="./readme_assets/SystemArchitecture.png" alt="MRI 업로드 후" width=300/>
+  <img src="./readme_assets/SystemArchitecture.png" alt="System Architecture" width=90%/>
 </p>
 
 | Component | Responsibility |
@@ -121,45 +121,17 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 ## 🔄 MRI Processing Pipeline
 
-```mermaid
-flowchart LR
-    A["DICOM ZIP / NIfTI"] --> B["NIfTI 준비"]
-    B --> C["ICV 추정"]
-    C --> D["HippMapp3r 분할"]
-    D --> E["좌·우 해마 분리<br/>Largest CC"]
-    E --> F["10개 피처 추출"]
-    F --> G["XGBoost 분류"]
-    G --> H["검사·결과 저장<br/>마스크 리샘플링"]
-    H --> I["API 응답 / 뷰어"]
-```
+<p align="center">
+  <img src="./readme_assets/mri-processing-pipeline.png" width="100%"/>
+</p>
 
 <details>
 <summary><b>분석 요청 시퀀스 보기</b></summary>
 
-```mermaid
-sequenceDiagram
-    participant UI as Web UI
-    participant API as FastAPI
-    participant P as MRI Pipeline
-    participant S as HippMapp3r
-    participant X as XGBoost
-    participant DB as MySQL
-    UI->>API: POST /api/process_mri
-    API->>P: 업로드 파일 및 검사 정보
-    P->>P: NIfTI 변환 필요 여부 확인 및 ICV 계산
-    P->>S: docker exec (공유 업로드 경로)
-    S-->>P: 분할 마스크
-    P->>P: 좌우 분리 및 피처 추출
-    P->>X: 10개 피처
-    X-->>P: CN/AD 예측 확률
-    P->>DB: 검사 기록 저장
-    P->>P: 마스크 리샘플링 및 Base64 변환
-    P->>DB: 분석 결과 저장
-    P-->>API: 결과 및 마스크
-    API-->>UI: JSON 응답
-    UI->>API: POST /api/get_plotly_3d
-    API-->>UI: Plotly Figure JSON
-```
+<p align="center">
+  <img src="./readme_assets/sequence-diagram.webp.png" alt=" MRI Processing Pipeline" width=90%/>
+</p>
+
 
 </details>
 
@@ -179,40 +151,9 @@ sequenceDiagram
 
 환자 정보, MRI 검사 기록 및 AI 분석 결과의 핵심 테이블 관계입니다.
 
-```mermaid
-erDiagram
-    patients ||--o{ mri_exams : patient_id
-    mri_exams o|--o{ mri_results : exam_id
-    patients {
-        int id PK
-        varchar patient_id UK
-        varchar name
-        float icv
-        int apoe4
-    }
-    mri_exams {
-        int id PK
-        varchar patient_id FK
-        datetime exam_datetime
-    }
-    mri_results {
-        int id PK
-        varchar patient_id
-        int exam_id FK
-        varchar label
-        float prob_cn
-        float prob_ad
-        int total_hipp_vol
-        int left_hipp_vol
-        int right_hipp_vol
-        float total_hipp_vol_zscore
-        float left_hipp_vol_zscore
-        float right_hipp_vol_zscore
-        text detailed_opinion
-        varchar filename
-        varchar pred_filepath
-    }
-```
+<p align="center">
+  <img src="./readme_assets/database-erd.svg" width="100%"/>
+</p>
 
 > 핵심 컬럼 중심의 축약 ERD입니다. 전체 컬럼과 제약조건은 SQL 파일을 참고하세요.
 
