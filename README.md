@@ -76,13 +76,13 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 **MRI 업로드 전**
 
-<img src="./readme_assets/patient-management.webp.png" alt="MRI 업로드 전" width="100%"/>
+<img src="./readme_assets/patient-management.webp.png" alt="MRI 업로드 전" width="80%"/>
 
 ---
 
 **MRI 업로드 후**
 
-<img src="./readme_assets/patient-management_up.webp.png" alt="MRI 업로드 후" width="100%"/>
+<img src="./readme_assets/patient-management_up.webp.png" alt="MRI 업로드 후" width="80%"/>
 
 | 화면 영역 | 주요 기능 |
 | :--- | :--- |
@@ -122,7 +122,7 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 ### 04. 검사 결과 관리
 
 <p align="center">
-  <img src="./readme_assets/patient-result.webp.png" alt="MRI 업로드 후" width=300/>
+  <img src="./readme_assets/patient-result.webp.png" alt="결과" width=30%/>
 </p>
 
 환자별 검사 이력, 분석 결과 및 상세 소견을 저장하고 조회할 수 있습니다.
