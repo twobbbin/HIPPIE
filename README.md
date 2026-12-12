@@ -238,6 +238,19 @@ Source: [backend/main.py](./backend/main.py) |
 | Accuracy | 85.26% |
 | ROC-AUC | 0.9044 |
 
+### Evaluation Curves
+
+<div align="center">
+  <img src="./readme_assets/roc-curve.png" width="45%" alt="ROC curve, AUC 0.9044"/>
+  <img src="./readme_assets/confusion-matrix.png" width="45%" alt="Confusion matrix at Youden J threshold 0.483"/>
+</div>
+
+| ROC Curve | Confusion Matrix |
+| :--- | :--- |
+| ROC-AUC 0.9044 (그래프 표기는 소수점 둘째 자리로 반올림) | Youden J 탐색 임계값 0.483, CN 50/59, AD 31/36 정분류 |
+
+두 이미지는 학습 노트북에 저장된 원본 출력입니다. 혼동 행렬은 테스트 세트에서 탐색한 임계값 0.483을 적용한 별도 결과이며, 아래 분류 리포트(0.5)와 구분합니다. 두 조건의 기록된 정확도는 모두 85.26%입니다.
+
 ### Classification Report (Threshold = 0.5)
 
 | Class | Precision | Recall | F1-score | Support |
