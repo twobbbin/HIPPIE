@@ -1,37 +1,25 @@
-version: "3.9"
-
 services:
-
-  backend:
-    build: ./backend
-    container_name: backend-api
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./backend:/app
-      - ./data:/data
-    depends_on:
-      - mysql
-      - hippmapp3r
-
   hippmapp3r:
-    build: ./hippmapp3r
+    build:
+      context: .
+      dockerfile: backend/DockerFile
     container_name: hippmapp3r
+    entrypoint: ["sleep", "infinity"]
     volumes:
-      - ./data:/data
+      - ./uploads:/data
 
   mysql:
     image: mysql:8.0
-    container_name: mysql-db
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: memora
-      MYSQL_USER: user
-      MYSQL_PASSWORD: pass
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${DB_NAME:-memora_db}
+      MYSQL_USER: ${DB_USER:-memora}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     ports:
-      - "3306:3306"
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./memora_db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
 
 volumes:
   mysql_data:
