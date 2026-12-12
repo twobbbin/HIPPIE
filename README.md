@@ -152,7 +152,7 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 환자 정보, MRI 검사 기록 및 AI 분석 결과의 핵심 테이블 관계입니다.
 
 <p align="center">
-  <img src="./readme_assets/database-erd.svg" width="100%"/>
+  <img src="./readme_assets/database-erd.png" width="100%"/>
 </p>
 
 > 핵심 컬럼 중심의 축약 ERD입니다. 전체 컬럼과 제약조건은 SQL 파일을 참고하세요.
