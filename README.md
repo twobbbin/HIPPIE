@@ -18,6 +18,8 @@ MRI-Based Alzheimer's Disease Diagnostic Support System
 >
 > [Original Repository](https://github.com/euntmddus/2025_HIPPIE_Memora)
 
+<br>
+
 ## 📋 Project Overview
 
 뇌 MRI 영상의 해마 영역을 자동으로 분할하고 정량적 특징을 추출하여 알츠하이머병 가능성을 분석하는 진단 보조 프로토타입입니다.
@@ -31,6 +33,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 | 개발 인원 | 6인 |
 | 프로젝트 유형 | 전공 팀 프로젝트 |
 | 담당 역할 | QA, PL, Backend & System Integration |
+
+<br>
 
 ## 🛠️ Tech Stack
 
@@ -46,6 +50,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 | Communication | REST API, JSON, Base64 | 분석 결과 및 영상 데이터 전달 |
 | Collaboration | Git, GitHub | 소스코드 및 협업 관리 |
 
+---
+
 ### Project AI & Medical Imaging Stack
 
 | Category | Technologies |
@@ -58,6 +64,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 | 3D Mesh Generation | scikit-image, Marching Cubes |
 | Dataset | ADNI |
 
+<br>
+
 ## 🎬 Key Features
 
 ### 01. 환자 선택 및 MRI 업로드
@@ -67,6 +75,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 **MRI 업로드 전**
 
 <img src="./readme_assets/patient-management.webp.png" alt="MRI 업로드 전" width="100%"/>
+
+---
 
 **MRI 업로드 후**
 
@@ -79,6 +89,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 | 우측 | 환자 정보, CN/AD 분류 결과, 해마 부피 및 ICV 보정 지표, 상세 소견, 검사 이력 |
 | 하단 | 업로드 및 분석 작업 로그 |
 
+---
+
 ### 02. 2D MRI Viewer
 
 축상면(Axial), 시상면(Sagittal), 관상면(Coronal)의 MRI 영상을 제공하며, 단면 이동 및 좌·우 해마 분할 마스크를 확인할 수 있습니다.
@@ -86,6 +98,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 <p align="center">
   <img src="./readme_assets/mri-analysis.webp.gif" alt="2D MRI 뷰어 시연" width="480"/>
 </p>
+
+---
 
 ### 03. 3D Hippocampus Visualization
 
@@ -95,6 +109,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
   <img src="./readme_assets/hippocampus-3d.webp.gif" alt="3D 해마 시각화 시연" width="480"/>
 </p>
 
+---
+
 ### 04. 검사 결과 관리
 
 <p align="center">
@@ -102,6 +118,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 </p>
 
 환자별 검사 이력, 분석 결과 및 상세 소견을 저장하고 조회할 수 있습니다.
+
+<br>
 
 ## 🏗️ System Architecture
 
@@ -119,6 +137,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 | MySQL | 환자 정보, 검사 기록, 분석 결과 및 소견 저장 |
 | Visualization | Canvas API 기반 2D MPR, Marching Cubes 및 Plotly 기반 3D 시각화 |
 
+<br>
+
 ## 🔄 MRI Processing Pipeline
 
 <p align="center">
@@ -135,6 +155,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 </details>
 
+<br>
+
 ## ⚙️ Core Implementation
 
 | 기술 | 구현 방식 | Source |
@@ -146,6 +168,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 | 2D Viewer | NIfTI 파싱, Canvas 기반 3면 단면 및 분할 마스크 표시 | [viewer2d.js](./js/viewer2d.js) |
 | 3D Viewer | Marching Cubes로 메시 생성 후 Plotly JSON 반환 | [plot3d_utils.py](./backend/plot3d_utils.py), [viewer3d.js](./js/viewer3d.js) |
 | Data Management | 검사 ID 기반 결과·소견 저장 및 환자별 이력 조회 | [db_utils.py](./backend/db_utils.py) |
+
+<br>
 
 ## 🗄️ ERD
 
@@ -167,6 +191,8 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 상세 DB 스키마: [memora_db.sql](./memora_db.sql)
 
+<br>
+
 ## 🔌 API Specification
 
 Source: [backend/main.py](./backend/main.py) |
@@ -181,6 +207,8 @@ Source: [backend/main.py](./backend/main.py) |
 | POST | `/api/get_plotly_3d` | Base64 Mask | Plotly 3D Figure JSON | 200, 400, 500 |
 | POST | `/api/exams/{exam_id}/opinion` | Exam ID, Detailed Opinion | 소견 저장 결과 | 200, 500 |
 
+<br>
+
 ### Processing Strategy
 
 - MRI 분석 및 3D Mesh 생성 API는 `async def`로 선언되어 있습니다.
@@ -188,6 +216,8 @@ Source: [backend/main.py](./backend/main.py) |
   분석 완료 후 결과를 반환합니다.
 - 환자 정보, 검사 이력 및 소견 관리 API는
   FastAPI의 동기 핸들러를 통해 처리합니다.
+
+<br>
 
 ## 📊 Model & Results
 
@@ -221,6 +251,8 @@ Source: [backend/main.py](./backend/main.py) |
 
 최종 웹 서비스는 XGBoost와 외부 HippMapp3r를 사용합니다. [초기 OASIS-3 모델 실험](./model/Baseline_OASIS-3_Model/) 및 다른 3D 모델 코드는 최종 서비스 추론과 구분됩니다.
 
+<br>
+
 ## 🧪 Test & Validation
 
 [tests/](./tests/)에 개발 당시의 단위 테스트, 요구사항 검증 및 통합 테스트 설계 노트북을 보관합니다.
@@ -232,6 +264,8 @@ Source: [backend/main.py](./backend/main.py) |
 | 최종 모델 평가 | 실제 학습 데이터 기반 XGBoost 노트북의 저장된 평가 결과 |
 
 일부 노트북에는 Mock Data 실험이 포함되어 있으므로 이를 최종 모델 성능 또는 실제 서비스 통합 테스트 통과 결과로 사용하지 않습니다. 공개용 실행 환경 변경 이후 전체 MRI 처리 및 DB·뷰어 통합 테스트는 아직 재실행하지 않았습니다.
+
+<br>
 
 ## 🤝 Team & Contribution
 
@@ -245,6 +279,8 @@ Source: [backend/main.py](./backend/main.py) |
 | Database | 환자별 검사 결과 및 상세 소견 저장·조회 | [db_utils.py](./backend/db_utils.py), [memora_db.sql](./memora_db.sql) |
 | Visualization | 2D MRI 및 3D 해마 시각화 연동 | [viewer2d.js](./js/viewer2d.js), [viewer3d.js](./js/viewer3d.js) |
 | System Integration | API 응답 데이터와 웹 인터페이스 간 연동 | [main.js](./js/main.js) |
+
+<br>
 
 ## 📁 Project Structure
 
@@ -264,6 +300,8 @@ HIPPIE/
 ├── memora_db.sql
 └── docker-compose.yml
 ```
+
+<br>
 
 ## 🚀 Quick Start
 
@@ -289,6 +327,8 @@ python -m http.server 5500 --bind 127.0.0.1
 - API Docs: http://127.0.0.1:8000/docs
 
 MySQL 초기화 SQL은 새 Docker 볼륨에서 실행됩니다. 기존 DB에는 별도 스키마 확인이 필요합니다. 현재 인증 기능이 없는 로컬 연구용 프로토타입으로 외부 네트워크에 공개하지 마세요.
+
+<br>
 
 ## 📚 References
 
