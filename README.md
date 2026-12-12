@@ -105,21 +105,9 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 
 ## 🏗️ System Architecture
 
-```mermaid
-flowchart LR
-    UI["Web UI<br/>HTML · CSS · JavaScript"]
-    API["FastAPI<br/>REST API · Pydantic"]
-    PIPE["MRI Pipeline<br/>dcm2niix · NiBabel · Nilearn"]
-    SEG["Docker: HippMapp3r<br/>Segmentation"]
-    XGB["XGBoost<br/>CN / AD"]
-    DB[("MySQL<br/>patients · mri_exams · mri_results")]
-    UI <-->|JSON / Base64| API
-    API --> PIPE
-    PIPE <-->|docker exec / shared uploads| SEG
-    PIPE --> XGB
-    API <-->|PyMySQL| DB
-    PIPE --> DB
-```
+<p align="center">
+  <img src="./readme_assets/SystemArchitecture.png" alt="MRI 업로드 후" width=300/>
+</p>
 
 | Component | Responsibility |
 | :--- | :--- |
