@@ -6,6 +6,12 @@
 
 **MRI 기반 알츠하이머병 진단 보조 시스템**
 
+MRI-Based Alzheimer's Disease Diagnostic Support System
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-16324F?style=flat-square)
+
+[Features](#-key-features) · [Architecture](#-system-architecture) · [ERD](#-erd) · [API](#-api-specification) · [Results](#-model--results) · [Contribution](#-team--contribution)
+
 </div>
 
 > 본 저장소는 공동 개발 프로젝트를 Fork하여 전체 시스템과 개인 개발 기여 내용을 정리한 포트폴리오용 저장소입니다.
@@ -26,18 +32,33 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 | 프로젝트 유형 | 전공 팀 프로젝트 |
 | 담당 역할 | QA, PL, Backend & System Integration |
 
-## 👩‍💻 My Contribution
+## 🛠️ Tech Stack
 
-| Category | Contribution | Source Code |
+### Web & Backend Stack
+
+| Category | Technologies | Usage |
 | :--- | :--- | :--- |
-| Project Leading | 개발 일정 관리, 기능 명세 정리 및 시스템 통합 | - |
-| Backend | FastAPI 기반 REST API 구현 및 요청·응답 처리 | [main.py](./backend/main.py), [schemas.py](./backend/schemas.py) |
-| Pipeline Integration | MRI 분석 파이프라인 및 외부 모델 실행 연동 | [mri_pipeline.py](./backend/mri_pipeline.py), [file_utils.py](./backend/file_utils.py) |
-| Database | 환자별 검사 결과 및 상세 소견 저장·조회 | [db_utils.py](./backend/db_utils.py), [memora_db.sql](./memora_db.sql) |
-| Visualization | 2D MRI 및 3D 해마 시각화 연동 | [viewer2d.js](./js/viewer2d.js), [viewer3d.js](./js/viewer3d.js) |
-| System Integration | API 응답 데이터와 웹 인터페이스 간 연동 | [main.js](./js/main.js) |
+| Backend | Python, FastAPI, Pydantic | REST API 및 요청·응답 데이터 처리 |
+| Database | MySQL, PyMySQL | 환자·검사별 분석 결과 저장 및 조회 |
+| Frontend | HTML, CSS, JavaScript | 웹 인터페이스 및 API 연동 |
+| Visualization | Canvas API, Plotly, pako | 2D MRI 및 3D 해마 시각화 연동 |
+| Infrastructure | Docker, Linux, WSL | 외부 의료영상 분석 모델 실행 연동 |
+| Communication | REST API, JSON, Base64 | 분석 결과 및 영상 데이터 전달 |
+| Collaboration | Git, GitHub | 소스코드 및 협업 관리 |
 
-## 🎬 Demo & Features
+### Project AI & Medical Imaging Stack
+
+| Category | Technologies |
+| :--- | :--- |
+| Image Conversion | dcm2niix |
+| Medical Image Processing | SimpleITK, ANTsPy, NiBabel, Nilearn |
+| Segmentation | HippMapp3r |
+| Feature Extraction | NumPy, SciPy, Pandas |
+| Classification | XGBoost, scikit-learn |
+| 3D Mesh Generation | scikit-image, Marching Cubes |
+| Dataset | ADNI |
+
+## 🎬 Key Features
 
 ### 01. 환자 선택 및 MRI 업로드
 
@@ -81,42 +102,6 @@ MRI 업로드부터 AI 분석, 2D·3D 시각화, 검사 결과 저장 및 조회
 </p>
 
 환자별 검사 이력, 분석 결과 및 상세 소견을 저장하고 조회할 수 있습니다.
-
-## 🛠️ Tech Stack
-
-### My Tech Stack
-
-| Category | Technologies | Usage |
-| :--- | :--- | :--- |
-| Backend | Python, FastAPI, Pydantic | REST API 및 요청·응답 데이터 처리 |
-| Database | MySQL, PyMySQL | 환자·검사별 분석 결과 저장 및 조회 |
-| Frontend | HTML, CSS, JavaScript | 웹 인터페이스 및 API 연동 |
-| Visualization | Canvas API, Plotly, pako | 2D MRI 및 3D 해마 시각화 연동 |
-| Infrastructure | Docker, Linux, WSL | 외부 의료영상 분석 모델 실행 연동 |
-| Communication | REST API, JSON, Base64 | 분석 결과 및 영상 데이터 전달 |
-| Collaboration | Git, GitHub | 소스코드 및 협업 관리 |
-
-### Project AI & Medical Imaging Stack
-
-| Category | Technologies |
-| :--- | :--- |
-| Image Conversion | dcm2niix |
-| Medical Image Processing | SimpleITK, ANTsPy, NiBabel, Nilearn |
-| Segmentation | HippMapp3r |
-| Feature Extraction | NumPy, SciPy, Pandas |
-| Classification | XGBoost, scikit-learn |
-| 3D Mesh Generation | scikit-image, Marching Cubes |
-| Dataset | ADNI |
-
-### Project AI & Medical Imaging Stack
-
-| Category | Technology |
-| :--- | :--- |
-| Preprocessing | SimpleITK, ANTsPy, dcm2niix |
-| Medical Imaging | NiBabel, Nilearn, NumPy, SciPy |
-| Segmentation | HippMapp3r (외부 모델) |
-| Classification | XGBoost |
-| Dataset | ADNI, OASIS-3 |
 
 ## 🏗️ System Architecture
 
@@ -178,6 +163,23 @@ MRI 분석 API는 파일 업로드부터 외부 모델 실행,
 - 환자 정보, 검사 이력 및 소견 관리 API는
   FastAPI의 동기 핸들러를 통해 처리합니다.
 
+## 🧪 Test & Validation
+
+[tests/](./tests/)에 단위 테스트, 통합 테스트, 요구사항 검증 및 모델 평가 노트북을 보관하고 있습니다. 현재 공개용 환경에서 재실행한 결과는 아직 확인되지 않았습니다.
+
+## 🤝 Team & Contribution
+
+6인 공동 개발 프로젝트이며 아래 표는 개인 담당 및 연동 기여 범위입니다.
+
+| Category | Contribution | Source Code |
+| :--- | :--- | :--- |
+| Project Leading | 개발 일정 관리, 기능 명세 정리 및 시스템 통합 | - |
+| Backend | FastAPI 기반 REST API 구현 및 요청·응답 처리 | [main.py](./backend/main.py), [schemas.py](./backend/schemas.py) |
+| Pipeline Integration | MRI 분석 파이프라인 및 외부 모델 실행 연동 | [mri_pipeline.py](./backend/mri_pipeline.py), [file_utils.py](./backend/file_utils.py) |
+| Database | 환자별 검사 결과 및 상세 소견 저장·조회 | [db_utils.py](./backend/db_utils.py), [memora_db.sql](./memora_db.sql) |
+| Visualization | 2D MRI 및 3D 해마 시각화 연동 | [viewer2d.js](./js/viewer2d.js), [viewer3d.js](./js/viewer3d.js) |
+| System Integration | API 응답 데이터와 웹 인터페이스 간 연동 | [main.js](./js/main.js) |
+
 ## 📁 Project Structure
 
 ```text
@@ -212,7 +214,34 @@ HIPPIE/
 | Accuracy | 약 85% |
 | AUC | 약 0.90 |
 
-성능은 프로젝트 학습·평가 문서에 보고된 값이며, 임상 진단 성능을 의미하지 않습니다.
+성능은 기존 프로젝트 문서에 보고된 값이며, 이번 정리에서 재현 검증하지 않았습니다. 임상 진단 성능을 의미하지 않습니다.
+
+최종 웹 서비스는 XGBoost와 외부 HippMapp3r를 사용합니다. `model/Baseline_OASIS-3_Model/` 등의 초기 3D 모델 실험 코드는 최종 서비스 추론과 구분됩니다.
+
+## 🚀 Quick Start
+
+> 공개용 실행 설정을 정리한 상태이며 전체 MRI 분석의 재실행 검증은 아직 완료되지 않았습니다. 실제 환자 정보가 아닌 사용 권한이 있는 연구용 영상과 가상 환자 정보만 사용하세요.
+
+필요 환경: Python 3.10 이상, Docker Compose, dcm2niix (PATH 등록).
+
+프로젝트 루트에서 `.env.example`을 `.env`로 복사하고 DB_PASSWORD 및 MYSQL_ROOT_PASSWORD를 직접 설정합니다. 기본 DB 이름은 memora_db입니다.
+
+```bash
+docker compose up -d --build
+python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+별도 터미널에서 프로젝트 루트의 웹 화면을 로컬로 제공합니다.
+
+```bash
+python -m http.server 5500 --bind 127.0.0.1
+```
+
+- Web: http://127.0.0.1:5500
+- API Docs: http://127.0.0.1:8000/docs
+
+MySQL 초기화 SQL은 새 Docker 볼륨에서 실행됩니다. 기존 DB에는 별도 스키마 확인이 필요합니다. 현재 인증 기능이 없는 로컬 연구용 프로토타입으로 외부 네트워크에 공개하지 마세요.
 
 ## 📚 References
 
@@ -223,3 +252,7 @@ HIPPIE/
 ---
 
 본 프로젝트는 학술 및 교육 목적의 진단 보조 프로토타입이며, 실제 의료적 진단을 대체하지 않습니다.
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=16324F&height=100&section=footer" width="100%" alt="Footer"/>
+</div>
