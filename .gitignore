@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+uploads/
+data/
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+*.nii
+*.nii.gz
+*.dcm
